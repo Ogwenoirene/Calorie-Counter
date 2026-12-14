@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calorie Counter</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-green-50 text-gray-800">
+  <main class="mx-auto max-w-xl px-4 py-10">
+
+    <header class="mb-8 text-center">
+      <h1 class="text-3xl font-bold text-blue-800">Calorie Counter</h1>
+      <p id="today" class="mt-1 text-sm text-gray-600"></p>
+    </header>
+
+    <!-- Total calories -->
+    <section class="mb-6 rounded-xl bg-blue-700 p-6 text-center text-white shadow" aria-live="polite">
+      <p class="text-sm">Total calories today</p>
+      <p id="total" class="text-5xl font-bold">0</p>
+      <p id="count" class="mt-1 text-sm">0 items</p>
+    </section>
+
+    <!-- Add food form -->
+    <section class="mb-6 rounded-xl bg-white p-5 shadow">
+      <h2 class="mb-3 text-lg font-semibold">Add a food</h2>
+
+      <form id="food-form" class="flex flex-col gap-3" novalidate>
+        <div>
+          <label for="food-name" class="mb-1 block text-sm font-medium">Food name</label>
+          <input id="food-name" name="name" type="text" list="food-suggestions"
+                 placeholder="e.g. Banana" autocomplete="off" required
+                 class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          <!-- Filled from the Fetch API call in script.js -->
+          <datalist id="food-suggestions"></datalist>
+        </div>
+
+        <div>
+          <label for="food-calories" class="mb-1 block text-sm font-medium">Calories</label>
+          <div class="flex gap-2">
+            <input id="food-calories" name="calories" type="number" min="1" step="1"
+                   placeholder="e.g. 105" required
+                   class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+            <button type="button" id="lookup-btn"
+                    class="whitespace-nowrap rounded-lg border border-green-700 px-3 py-2 text-green-700 hover:bg-green-100">
+              Look up
+            </button>
+          </div>
+        </div>
+
+        <p id="message" class="min-h-5 text-sm" role="status"></p>
+
+        <button type="submit"
+                class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800">
+          Add food
+        </button>
+      </form>
+    </section>
+
+    <!-- Food list -->
+    <section class="rounded-xl bg-white p-5 shadow">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 class="text-lg font-semibold">Today's foods</h2>
+        <button type="button" id="reset-btn"
+                class="rounded-lg border border-red-600 px-3 py-1 text-sm text-red-600 hover:bg-red-50">
+          Reset day
+        </button>
+      </div>
+
+      <ul id="food-list" class="divide-y divide-gray-200"></ul>
+      <p id="empty" class="py-4 text-center text-gray-500">Nothing added yet. Add your first food above.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
