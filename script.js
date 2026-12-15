@@ -10,12 +10,12 @@ const fetchFoodsBtn = document.getElementById("fetchFoods");
 
 
 
-//  LOCAL ST0RAGE
+// Use a separate record for each day.
 const Today = new Date().toLocaleDateString("en-CA");
-const storageKey = `calorieFoods-${today}`
+const storageKey = calorieFoods-${today};
+
+// Get saved food records or start with an empty array.
 let foods = JSON.parse(localStorage.getItem(storageKey)) || [];
-
-
 
 
 const saveFoods = () => {
@@ -23,7 +23,14 @@ const saveFoods = () => {
 };
 
 
-// DISPLAY FOOD ITEMS
+const calculateTotal = () => {
+
+    const total = foods.reduce((sum, food) => {
+        return sum + food.calories;
+    }, 0);
+
+    totalCalories.textContent = total;
+};
 
 
 const displayFoods = () => {
@@ -44,7 +51,7 @@ const displayFoods = () => {
         const foodDetails = document.createElement("span");
 
         foodDetails.textContent =
-            `${food.name} - ${food.calories} kcal`;
+            `${food.name} - ${food.calories}`;
 
         const removeButton = document.createElement("button");
 
@@ -67,7 +74,10 @@ const displayFoods = () => {
     calculateTotal();
 };
 
+
+// ===================================
 // 6. ADD FOOD ITEMS
+// ===================================
 
 const addFood = (name, calories) => {
 
@@ -85,8 +95,9 @@ const addFood = (name, calories) => {
 };
 
 
+// ===================================
 // 7. HANDLE FORM SUBMISSION
-
+// ===================================
 
 foodForm.addEventListener("submit", (event) => {
 
@@ -108,9 +119,6 @@ foodForm.addEventListener("submit", (event) => {
 });
 
 
-// 8. REMOVE FOOD ITEMS
-
-
 const removeFood = (id) => {
 
     foods = foods.filter((food) => food.id !== id);
@@ -120,8 +128,6 @@ const removeFood = (id) => {
     displayFoods();
 };
 
-
-// 9. RESET DAY
 
 resetBtn.addEventListener("click", () => {
 
@@ -139,10 +145,3 @@ resetBtn.addEventListener("click", () => {
     }
 });
 
-
-// ===================================
-// 11. INITIALIZE APPLICATION
-// ===================================
-
-// Display previously saved food records.
-displayFoods()
