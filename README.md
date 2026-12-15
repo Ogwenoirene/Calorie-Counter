@@ -57,33 +57,13 @@ calorie-counter/
 1. Enter the food name.
 2. Enter the calorie count.
 3. Click Add Food.
-4. View the food item in the list.
-5. Check the total calories consumed.
-6. Click Remove to delete a food item.
-7. Click Reset Daily Calories to clear the list.
-8. Click Load Sample Foods to add example foods.
+4. Click Reset Daily Calories to clear the list.
 
-## 8. JavaScript Concepts Used
+## 8. Business Rationale
 
-- Variables (let and const).
-- Arrow functions.
-- Functions.
-- Event listeners.
-- Arrays and objects.
-- forEach().
-- push().
-- filter().
-- reduce().
-- DOM manipulation.
-- localStorage.
-- Fetch API.
-- Async and await.
+The application provides a simple way for individuals to monitor their daily calorie intake. It makes calorie tracking easier. 
 
-## 9. Business Rationale
-
-The application provides a simple way for individuals to monitor their daily calorie intake. It makes calorie tracking easier by automatically calculating food calories and saving daily records.
-
-## 10. Future Improvements
+## 9. Future Improvements
 
 - Connect to a real nutrition API.
 - Add daily calorie goals.
@@ -91,12 +71,7 @@ The application provides a simple way for individuals to monitor their daily cal
 - Include food categories.
 - Add charts for calorie tracking.
 
-## 11. Author
 
-*Project:* Daily Calorie Counter
+## 10. Conclusion
 
-*Technologies:* HTML5, CSS3, Tailwind CSS and JavaScript.
-
-## 12. Conclusion
-
-The Daily Calorie Counter demonstrates how HTML, CSS and JavaScript can be used to develop an interactive application that helps users manage and monitor their daily calorie consumption
+The Daily Calorie Counter demonstrates how HTML, Tailwind and JavaScript can be used to develop an interactive application that helps users manage and monitor their daily calorie consumption
