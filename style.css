@@ -1,0 +1,28 @@
+* General page styling */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Input focus effect */
+input:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
+}
+
+/* Food list animation */
+.food-item {
+    transition: all 0.3s ease;
+}
+
+/* Remove button */
+.remove-btn {
+    cursor: pointer;
+}
+
+/* Make the page responsive */
+@media screen and (max-width: 600px) {
+    h1 {
+        font-size: 28px;
+    }
+}

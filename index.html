@@ -1,78 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calorie Counter</title>
-     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Calorie Counter</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen bg-green-50 text-gray-800">
-  <main class="mx-auto max-w-xl px-4 py-10">
+<body class="bg-gray-100 min-h-screen">
 
-    <header class="mb-8 text-center">
-      <h1 class="text-3xl font-bold text-blue-800">Calorie Counter</h1>
-      <p id="today" class="mt-1 text-sm text-gray-600"></p>
-    </header>
+    <main class="container mx-auto px-4 py-10 max-w-2xl">
 
-    <!-- Total calories -->
-    <section class="mb-6 rounded-xl bg-blue-700 p-6 text-center text-white shadow" aria-live="polite">
-      <p class="text-sm">Total calories today</p>
-      <p id="total" class="text-5xl font-bold">0</p>
-      <p id="count" class="mt-1 text-sm">0 items</p>
-    </section>
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text--700">
+                Calorie Counter
+            </h1>
+            <p class="text-gray-600 mt-2">
+                Track your daily food and calorie intake.
+            </p>
+        </header>
 
-    <!-- Add food form -->
-    <section class="mb-6 rounded-xl bg-white p-5 shadow">
-      <h2 class="mb-3 text-lg font-semibold">Add a food</h2>
+        <!-- Calorie Total -->
+        <section class="bg-blue-600 text-white rounded-xl p-6 text-center mb-6">
+            <h2 class="text-lg">Total Calories Consumed</h2>
+            <p id="totalCalories" class="text-5xl font-bold mt-2">
+                0
+            </p>
+            <p class="mt-2">kcal today</p>
+        </section>
 
-      <form id="food-form" class="flex flex-col gap-3" novalidate>
-        <div>
-          <label for="food-name" class="mb-1 block text-sm font-medium">Food name</label>
-          <input id="food-name" name="name" type="text" list="food-suggestions"
-                 placeholder="e.g. Banana" autocomplete="off" required
-                 class="w-full rounded-lg border border-gray-300 px-3 py-2" />
-          <!-- Filled from the Fetch API call in script.js -->
-          <datalist id="food-suggestions"></datalist>
-        </div>
+        <!-- Add Food Form -->
+        <section class="bg-white shadow rounded-xl p-6 mb-6">
+            <h2 class="text-xl font-bold mb-4">Add Food Item</h2>
 
-        <div>
-          <label for="food-calories" class="mb-1 block text-sm font-medium">Calories</label>
-          <div class="flex gap-2">
-            <input id="food-calories" name="calories" type="number" min="1" step="1"
-                   placeholder="e.g. 105" required
-                   class="w-full rounded-lg border border-gray-300 px-3 py-2" />
-            <button type="button" id="lookup-btn"
-                    class="whitespace-nowrap rounded-lg border border-green-700 px-3 py-2 text-green-700 hover:bg-green-100">
-              Look up
+            <form id="foodForm">
+
+                <div class="mb-4">
+                    <label for="foodName"
+                        class="block mb-2 font-medium">
+                        Food Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="foodName"
+                        placeholder="e.g. Rice"
+                        required
+                        class="w-full border rounded-lg p-3">
+                </div>
+
+                <div class="mb-4">
+                    <label for="calories"
+                        class="block mb-2 font-medium">
+                        Calories (kcal)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="calories"
+                        placeholder="e.g. 200"
+                        min="1"
+                        step="1"
+                        required
+                        class="w-full border rounded-lg p-3">
+                </div>
+
+                <button
+                    type="submit"
+                    class="w-full bg-green-600 text-white p-3 rounded-lg hover:bg-green-700">
+                    Add Food
+                </button>
+
+            </form>
+
+            <button
+                id="fetchFoods"
+                type="button"
+                class="w-full mt-3 border border-green-600 text-green-700 p-3 rounded-lg hover:bg-green-50">
+                Load Sample Foods
             </button>
-          </div>
-        </div>
+        </section>
 
-        <p id="message" class="min-h-5 text-sm" role="status"></p>
+        <!-- Food List -->
+        <section class="bg-white shadow rounded-xl p-6">
+            <h2 class="text-xl font-bold mb-4">
+                Today's Food List
+            </h2>
 
-        <button type="submit"
-                class="rounded-lg bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800">
-          Add food
-        </button>
-      </form>
-    </section>
+            <ul id="foodList" class="space-y-3">
+                <!-- Food items will appear here -->
+            </ul>
 
-    <!-- Food list -->
-    <section class="rounded-xl bg-white p-5 shadow">
-      <div class="mb-3 flex items-center justify-between">
-        <h2 class="text-lg font-semibold">Today's foods</h2>
-        <button type="button" id="reset-btn"
-                class="rounded-lg border border-red-600 px-3 py-1 text-sm text-red-600 hover:bg-red-50">
-          Reset day
-        </button>
-      </div>
+            <p id="emptyMessage" class="text-gray-500 text-center py-4">
+                No food items added yet.
+            </p>
 
-      <ul id="food-list" class="divide-y divide-gray-200"></ul>
-      <p id="empty" class="py-4 text-center text-gray-500">Nothing added yet. Add your first food above.</p>
-    </section>
+            <button
+                id="resetBtn"
+                type="button"
+                class="w-full mt-6 bg-red-500 text-white p-3 rounded-lg hover:bg-red-600">
+                Reset Daily Calories
+            </button>
+        </section>
 
-  </main>
+        <footer class="text-center text-gray-500 mt-8">
+            <p>Daily Calorie Counter &copy; 2026</p>
+        </footer>
 
-  <script src="script.js"></script>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
