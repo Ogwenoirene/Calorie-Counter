@@ -12,7 +12,7 @@ const fetchFoodsBtn = document.getElementById("fetchFoods");
 
 // Use a separate record for each day.
 const Today = new Date().toLocaleDateString("en-CA");
-const storageKey = calorieFoods-${today};
+const storageKey = `calorieFoods-${Today}`;
 
 // Get saved food records or start with an empty array.
 let foods = JSON.parse(localStorage.getItem(storageKey)) || [];
